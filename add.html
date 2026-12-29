@@ -2,47 +2,67 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Golf Feud - friend invite</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Golf Feud • Friend invite</title>
 <style>
-  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #101a36; color: #fff; text-align: center; }
-  .card { max-width: 420px; margin: 8vh auto 0; padding: 28px 22px 32px; background: #17234a; border-radius: 22px; }
-  img { width: 96px; height: 96px; border-radius: 22px; }
-  h1 { font-size: 26px; margin: 16px 0 6px; }
-  p { font-size: 17px; line-height: 1.45; color: #d6dcf0; margin: 10px 0; }
-  .name { color: #ffd23f; font-weight: 700; }
-  a.btn { display: block; margin: 24px auto 8px; padding: 18px 12px; max-width: 320px; background: #ffd23f; color: #101a36; font-size: 21px; font-weight: 800; text-decoration: none; border-radius: 40px; }
-  .small { font-size: 14px; color: #9aa6cc; }
+*{box-sizing:border-box}body{margin:0;background:#101a36;color:#f7faff;font:17px/1.45 system-ui,sans-serif}
+main{max-width:27rem;margin:clamp(12px,6vh,64px) auto;padding:12px 22px 32px}
+header{font-weight:800;color:#ffdb56;font-size:14px;letter-spacing:.11em;display:flex;align-items:center;gap:10px}
+h1{font-size:clamp(27px,7.4vw,34px);line-height:1.14;letter-spacing:-.035em;margin:22px 0 14px;overflow-wrap:anywhere}
+h2{font-size:21px;margin:0 0 10px}p{margin:8px 0 14px;color:#dce6fc}
+a{display:block;text-align:center;text-decoration:none;background:#ffda56;font-weight:780;color:#101a36;border-radius:14px;padding:15px 8px;min-height:48px}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
+[hidden]{display:none!important}
+section{margin-top:24px;padding-top:19px;border-top:1px solid #455479}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+nav a{background:#ecf3ff;font-size:16px}small,footer{font-size:14px;color:#c2d2f5}
+strong{color:#ffdb56}footer{margin-top:16px}
+@media(max-width:330px){nav{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="card">
-  <img src="icon.png" alt="Golf Feud">
-  <h1>Golf Feud</h1>
-  <p><span class="name" id="who">A player</span> wants to be your friend in Golf Feud.</p>
-  <a class="btn" id="open" href="#">OPEN GOLF FEUD</a>
-  <p class="small" id="note">Tap the button with Golf Feud installed on this phone. The game opens and asks if you want to be friends.</p>
-  <p class="small">Nothing happens? Golf Feud isn't installed on this phone yet.</p>
+<main>
+<header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 29V4" stroke="currentColor" stroke-width="2.5"/><path d="M10 3l19 6-19 6z" fill="currentColor"/><ellipse cx="10" cy="29" rx="9" ry="2.5" fill="currentColor"/><circle cx="26" cy="25" r="5" fill="#fff"/></svg>GOLF FEUD</header>
+<h1 id="title">Play with a friend</h1>
+<p id="note">The invite is missing or incomplete. Open your friend’s original message or ask them to send a new link.</p>
+<a hidden id="open" rel="noreferrer">Open Golf Feud</a>
+<section>
+<h2>New to Golf Feud?</h2>
+<nav aria-label="Get the game">
+<a rel="noreferrer" href="https://apps.apple.com/us/app/golf-feud/id6840856984">iPhone</a>
+<a rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.NewhouZ.GolfFeud">Android</a>
+</nav>
+<small>Free download. Optional purchases. Ads on Android.</small>
+<div id="steps" hidden>
+<p>Install and finish setup online. <strong>Return to your friend’s original message</strong> and tap the same link again. Choose Open Golf Feud, then Add Friend in the game.</p>
+<p>Already installed? If the button doesn’t work, try opening the original link in your phone’s browser.</p>
 </div>
+</section>
+<footer>For a private round, the host chooses Play Together, switches to Free Play and invites the other player in the game. Online play is for ages 13 and up.</footer>
+</main>
 <script>
-(function () {
-  var parts = {};
-  (location.hash || "").replace(/^#/, "").split("&").forEach(function (kv) {
-    var i = kv.indexOf("=");
-    if (i > 0) parts[kv.substring(0, i)] = decodeURIComponent(kv.substring(i + 1));
-  });
-  var p = parts.p || "", k = parts.k || "", n = parts.n || "";
-  var okLink = /^[A-Za-z0-9_-]{8,64}$/.test(p) && /^[0-9a-z]{12}$/.test(k);
-  if (!/^[A-Za-z0-9_ ]{3,16}$/.test(n)) n = "A player";
-  document.getElementById("who").textContent = n;
-  var open = document.getElementById("open");
-  if (okLink) open.href = "golffeud://add?p=" + encodeURIComponent(p) + "&k=" + encodeURIComponent(k) + "&n=" + encodeURIComponent(n);
-  else {
-    open.style.display = "none";
-    document.getElementById("note").textContent = "This invite link is incomplete. Ask your friend to send it again.";
-  }
-})();
+function showInvitation() {
+  const open = document.getElementById('open');
+  const steps = document.getElementById('steps');
+  open.hidden = steps.hidden = true;
+  open.removeAttribute('href');
+  document.getElementById('title').textContent = 'Play with a friend';
+  document.getElementById('note').textContent = 'The invite is missing or incomplete. Open your friend’s original message or ask them to send a new link.';
+  const values = new URLSearchParams(location.hash.slice(1));
+  if (values.getAll('p').length !== 1 || values.getAll('k').length !== 1) return;
+  const p=values.get('p'), k=values.get('k'), raw=values.get('n') || '';
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(p) || !/^[0-9a-z]{12}$/.test(k)) return;
+  const n=/^[A-Za-z0-9_ ]{3,16}$/.test(raw) && raw.trim() ? raw : 'A player';
+  document.getElementById('title').textContent = n+' wants to play Golf Feud with you.';
+  document.getElementById('note').textContent = 'Already have the game? Open it to review the friend request.';
+  open.href='golffeud://add?p='+encodeURIComponent(p)+'&k='+encodeURIComponent(k)+'&n='+encodeURIComponent(n);
+  open.hidden = steps.hidden = false;
+}
+window.addEventListener('hashchange', showInvitation);
+showInvitation();
 </script>
 </body>
 </html>
